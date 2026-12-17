@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ARCHÉ — Interactive Architectural Laboratory</title>
+    <meta name="description" content="Open historical European buildings, separate their parts, and recombine them in colour.">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/fonts/fonts.css">
+    <link rel="stylesheet" href="./style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="bar">
+        <a class="wordmark" href="#home">ARCHÉ</a>
+        <nav class="desktop-nav" aria-label="Primary">
+          <a class="nav-link" data-nav="archive" href="#archive">Archive</a>
+          <a class="nav-link" data-nav="customize" href="#workshop/customize">Customize</a>
+          <a class="nav-link" data-nav="freeform" href="#workshop/freeform">Freeform</a>
+          <a class="nav-link" data-nav="creation" href="#creation">My Creation</a>
+        </nav>
+        <button id="menu-button" type="button" aria-expanded="false">Menu</button>
+      </div>
+      <nav id="menu" class="mobile-nav" hidden>
+        <a href="#archive">Archive</a>
+        <a href="#workshop/customize">Customize</a>
+        <a href="#workshop/freeform">Freeform</a>
+        <a href="#creation">My Creation</a>
+      </nav>
+    </header>
+
+    <main>
+      <section data-page="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1>Architecture Beyond Observation.</h1>
+            <p class="lede">Explore historical structures, uncover hidden spaces, and create architecture beyond its original form.</p>
+            <div class="actions">
+              <a class="button solid" href="#archive">Explore Architecture</a>
+              <a class="button line" href="#workshop">Enter Workshop</a>
+            </div>
+          </div>
+          <div class="hero-model">
+            <div id="hero-slot" class="stage-slot"></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-page="archive" hidden>
+        <div class="page">
+          <div class="section-head">
+            <h1>Six buildings, handled rather than described.</h1>
+          </div>
+          <div class="toolbar">
+            <div id="filters" class="filters"></div>
+          </div>
+          <div id="archive-grid" class="cards two"></div>
+        </div>
+      </section>
+
+      <section data-page="explore" class="explore" hidden>
+        <div class="explore-body">
+          <aside class="toolrail" aria-label="Model tools">
+            <button type="button" data-tool="explore" data-active="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle></svg><span>Explore</span></button>
+            <button type="button" data-tool="section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h6v14H5zM13 5h6v14h-6"></path></svg><span>Section</span></button>
+            <button type="button" data-tool="exploded"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"></path></svg><span>Exploded</span></button>
+            <button type="button" data-tool="layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4"></path></svg><span>Layers</span></button>
+            <button type="button" data-tool="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2-4.9M5 5v4h4"></path></svg><span>Reset</span></button>
+          </aside>
+          <div class="explore-stage">
+            <div id="explore-slot" class="stage-slot"></div>
+            <p class="hint">Drag to rotate · Scroll to zoom · Right-drag to pan</p>
+            <p class="explore-nav"><span id="explore-index">01 / 06</span><a id="explore-prev" href="#explore/pisa-cathedral">Prev</a><a id="explore-next" href="#explore/notre-dame">Next</a></p>
+            <div id="slider-dock" class="slider-dock" hidden>
+              <div id="section-controls">
+                <label>Section <span id="section-label">0</span></label>
+                <input id="section-range" type="range" min="0" max="100" value="0">
+                <button id="open-building" type="button">Open building</button>
+              </div>
+              <div id="explode-controls" hidden>
+                <label>Exploded <span id="explode-label">0</span></label>
+                <input id="explode-range" type="range" min="0" max="100" value="0">
+              </div>
+            </div>
+          </div>
+          <aside id="explore-panel" data-open="false" hidden></aside>
+        </div>
+      </section>
+
+      <section data-page="workshop" class="workshop" hidden>
+        <div class="workshop-bar">
+          <h1 id="workshop-title">Choose a workshop</h1>
+          <div class="views mode-switch" id="mode-switch">
+            <button type="button" data-enter="customize">Customize</button>
+            <button type="button" data-enter="freeform">Freeform</button>
+          </div>
+          <div class="tools slim" id="workshop-tools" hidden>
+            <button id="undo" type="button">Undo</button>
+            <button id="redo" type="button">Redo</button>
+            <button id="finish" class="button solid" type="button">Finish creation</button>
+          </div>
+        </div>
+        <div id="workshop-chooser" class="workshop-chooser">
+          <button type="button" data-enter="customize">
+            <strong>Customize</strong>
+          </button>
+          <button type="button" data-enter="freeform">
+            <strong>Freeform</strong>
+          </button>
+        </div>
+        <div class="workshop-body" id="workshop-workspace" hidden>
+          <aside id="library"></aside>
+          <div class="viewer-wrap">
+            <p class="hint" id="workshop-hint">Drag to rotate · Scroll to zoom · Click a piece</p>
+            <div id="workshop-slot" class="stage-slot"></div>
+          </div>
+          <aside id="customize"></aside>
+        </div>
+      </section>
+
+      <section data-page="creation" hidden>
+        <div class="creation-screen">
+          <div class="creation-main">
+            <h1 id="creation-title" tabindex="0">Untitled study</h1>
+            <div class="creation-frame"><div id="creation-slot" class="stage-slot"></div></div>
+            <div class="actions">
+              <a id="edit-creation" class="button line" href="#workshop">Edit creation</a>
+              <button id="save-image" class="button line" type="button">Save image</button>
+              <button id="start-new" class="button solid" type="button">Start new creation</button>
+            </div>
+          </div>
+          <aside id="creation-copy"></aside>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="stage" class="stage"></div>
+    <dialog id="confirm">
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button id="confirm-no" type="button">Keep it</button>
+        <button id="confirm-yes" class="button solid" type="button">Replace it</button>
+      </div>
+    </dialog>
+    <script type="module" src="./js/main.js?v=2"></script>
+  </body>
+</html>
